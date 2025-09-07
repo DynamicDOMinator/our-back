@@ -12,11 +12,15 @@ export const sendEmail = async (req, res) => {
   }
 
   // ✅ Get data from body
-  const { name, phone, message, interestedIn } = req.body;
+  const { name, contact, message, interestedIn } = req.body;
   const attachment = req.file; // Optional file attachment
+  
+  // Determine if contact is email or phone
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+  const contactType = isEmail ? 'email' : 'phone';
 
   try {
-    const subject = `🚀 New Inquiry from ${name}`;
+    const subject = `🚀 New Inquiry from ${name} via ${contactType === 'email' ? 'Email' : 'Phone'}`;
 
     // ✨ Professional Corporate Email Template - Official Website Style
     const html = `
@@ -80,9 +84,12 @@ export const sendEmail = async (req, res) => {
                       </svg>
                     </div>
                     <div>
-                      <p style="margin: 0; font-size: 14px; font-weight: 500; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em;">Phone Number</p>
+                      <p style="margin: 0; font-size: 14px; font-weight: 500; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em;">${contactType === 'email' ? 'Email Address' : 'Phone Number'}</p>
                        <p style="margin: 4px 0 0; font-size: 18px; font-weight: 500; color: #f3f4f6;">
-                         <a href="tel:${phone}" style="color: #93c5fd; text-decoration: none;">${phone}</a>
+                         ${contactType === 'email' 
+                           ? `<a href="mailto:${contact}" style="color: #93c5fd; text-decoration: none;">${contact}</a>`
+                           : `<a href="tel:${contact}" style="color: #93c5fd; text-decoration: none;">${contact}</a>`
+                         }
                       </p>
                     </div>
                   </div>
@@ -156,7 +163,10 @@ export const sendEmail = async (req, res) => {
             <div style="text-align: center; padding: 32px; background: linear-gradient(135deg, #1e40af 0%, #3730a3 100%); border-radius: 12px; margin-bottom: 32px;">
               <h3 style="color: #ffffff; margin: 0 0 12px; font-size: 22px; font-weight: 600;">Ready to Connect?</h3>
               <p style="color: #ffffff; margin: 0 0 24px; font-size: 16px;">Click below to respond to this inquiry</p>
-              <a href="tel:${phone}" style="display: inline-block; background: #ffffff; color: #1e40af; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all 0.2s ease;">Call Client</a>
+              ${contactType === 'email' 
+                ? `<a href="mailto:${contact}" style="display: inline-block; background: #ffffff; color: #1e40af; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all 0.2s ease;">Email Client</a>`
+                : `<a href="tel:${contact}" style="display: inline-block; background: #ffffff; color: #1e40af; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all 0.2s ease;">Call Client</a>`
+              }
             </div>
           </div>
 

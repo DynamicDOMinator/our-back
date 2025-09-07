@@ -28,7 +28,7 @@ app.use('/send-email', limiter);
 
 app.use("/send-email", mailRoutes);
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 50; 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

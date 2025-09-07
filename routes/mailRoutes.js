@@ -30,7 +30,18 @@ router.post(
   upload.single('attachment'), // Handle single file upload (optional)
   [
     body('name').notEmpty().withMessage('Name is required'),
-    body('phone').exists().withMessage('Phone number is required'),
+    body('contact')
+      .exists().withMessage('Contact information is required')
+      .custom(value => {
+        // Check if it's a valid email or phone number
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        const isPhone = /^[\d\+\-\(\)\s]{7,20}$/.test(value);
+        
+        if (!isEmail && !isPhone) {
+          throw new Error('Contact must be a valid email or phone number');
+        }
+        return true;
+      }),
     // Message is now optional
     body('interestedIn')
       .isArray({ min: 1 })
