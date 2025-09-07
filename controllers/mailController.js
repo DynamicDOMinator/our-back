@@ -12,7 +12,7 @@ export const sendEmail = async (req, res) => {
   }
 
   // ✅ Get data from body
-  const { name, email, message, interestedIn } = req.body;
+  const { name, phone, message, interestedIn } = req.body;
   const attachment = req.file; // Optional file attachment
 
   try {
@@ -80,9 +80,9 @@ export const sendEmail = async (req, res) => {
                       </svg>
                     </div>
                     <div>
-                      <p style="margin: 0; font-size: 14px; font-weight: 500; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em;">Email Address</p>
+                      <p style="margin: 0; font-size: 14px; font-weight: 500; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em;">Phone Number</p>
                        <p style="margin: 4px 0 0; font-size: 18px; font-weight: 500; color: #f3f4f6;">
-                         <a href="mailto:${email}" style="color: #93c5fd; text-decoration: none;">${email}</a>
+                         <a href="tel:${phone}" style="color: #93c5fd; text-decoration: none;">${phone}</a>
                       </p>
                     </div>
                   </div>
@@ -109,6 +109,7 @@ export const sendEmail = async (req, res) => {
             </div>
 
             <!-- Project Details -->
+            ${message ? `
             <div style="margin-bottom: 40px;">
               <h2 style="color: #f3f4f6; font-size: 24px; font-weight: 600; margin: 0 0 24px; letter-spacing: -0.025em;">Project Details</h2>
               <div style="border: 1px solid #374151; border-radius: 12px; padding: 24px; background: #111827; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
@@ -117,6 +118,7 @@ export const sendEmail = async (req, res) => {
                 </div>
               </div>
             </div>
+            ` : ''}
 
             ${
               attachment
@@ -154,7 +156,7 @@ export const sendEmail = async (req, res) => {
             <div style="text-align: center; padding: 32px; background: linear-gradient(135deg, #1e40af 0%, #3730a3 100%); border-radius: 12px; margin-bottom: 32px;">
               <h3 style="color: #ffffff; margin: 0 0 12px; font-size: 22px; font-weight: 600;">Ready to Connect?</h3>
               <p style="color: #ffffff; margin: 0 0 24px; font-size: 16px;">Click below to respond to this inquiry</p>
-              <a href="mailto:${email}" style="display: inline-block; background: #ffffff; color: #1e40af; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all 0.2s ease;">Reply to Client</a>
+              <a href="tel:${phone}" style="display: inline-block; background: #ffffff; color: #1e40af; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all 0.2s ease;">Call Client</a>
             </div>
           </div>
 

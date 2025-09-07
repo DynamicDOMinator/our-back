@@ -30,8 +30,8 @@ router.post(
   upload.single('attachment'), // Handle single file upload (optional)
   [
     body('name').notEmpty().withMessage('Name is required'),
-    body('email').isEmail().withMessage('Valid email is required'),
-    body('message').notEmpty().withMessage('Message is required'),
+    body('phone').exists().withMessage('Phone number is required'),
+    // Message is now optional
     body('interestedIn')
       .isArray({ min: 1 })
       .withMessage('At least one interest must be selected'),
